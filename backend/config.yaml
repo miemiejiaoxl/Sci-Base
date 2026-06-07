@@ -1,0 +1,55 @@
+postgresql:
+  url: "${POSTGRESQL_URL}"
+  pool_size: 10
+  max_overflow: 20
+  pool_recycle: 300
+
+minio:
+  endpoint: "192.168.199.115:9001"
+  access_key: "minioadmin"
+  secret_key: "${MINIO_SECRET_KEY}"
+  secure: false
+  buckets:
+    raw_data: "raw-data"
+    parsed_zip: "parsed-zip"
+    parsed_images: "parsed-images"
+    parsed_markdown: "parsed-markdown"
+  sign_expiry_days: 7
+
+rabbitmq:
+  url: "${RABBITMQ_URL}"
+  queue_name: "mineru_parse_tasks"
+  max_priority: 3
+
+mineru:
+  router_url: "http://192.168.199.73:9602"
+  timeout: 600
+  poll_interval: 3
+
+mineru_cloud:
+  enabled: false
+  api_url: "https://mineru.net/api/v4"
+  token: "${MINERU_CLOUD_TOKEN}"
+  model_version: "vlm"
+  max_concurrent: 10
+  max_file_size_mb: 200
+  max_pages: 200
+  daily_page_limit: 1000
+
+source_db:
+  url: "${SOURCE_DB_URL}"
+  pool_size: 5
+  batch_size: 100
+  sleep_interval: 60
+  extra_where: ""
+
+worker:
+  post_concurrency: 4
+
+storage:
+  data_dir: "data"
+  batches_dir: "data/batches"
+
+app:
+  default_user: "lfl"
+  cors_origins: ["http://localhost:5200", "http://localhost:3000"]
