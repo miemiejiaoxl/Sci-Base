@@ -6,7 +6,7 @@ backend/.venv/
 web/dist/
 
 # environment
-backend/.env
+.env
 
 # python
 __pycache__/
