@@ -5,8 +5,8 @@ postgresql:
   pool_recycle: 300
 
 minio:
-  endpoint: "192.168.199.115:9001"
-  access_key: "minioadmin"
+  endpoint: "${MINIO_ENDPOINT}"
+  access_key: "${MINIO_ACCESS_KEY}"
   secret_key: "${MINIO_SECRET_KEY}"
   secure: false
   buckets:
@@ -22,7 +22,7 @@ rabbitmq:
   max_priority: 3
 
 mineru:
-  router_url: "http://192.168.199.73:9602"
+  router_url: "${MINERU_ROUTER_URL}"
   timeout: 600
   poll_interval: 3
 
