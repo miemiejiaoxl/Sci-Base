@@ -24,3 +24,11 @@ backend/data/
 # OS
 Thumbs.db
 .DS_Store
+
+# planning files
+task_plan.md
+findings.md
+progress.md
+
+# reference code
+project/
